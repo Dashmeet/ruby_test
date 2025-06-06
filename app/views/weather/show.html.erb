@@ -1,0 +1,38 @@
+<h1>Weather Forecast</h1>
+
+<% if @weather_data.nil? %>
+<p>Error: No weather data available</p>
+<% else %>
+
+<% if @weather_data[:from_cache] %>
+<h3 style="color: green;"><i>Cached!</i></h3>
+<% else %>
+<h3 style="color: orange;"><i>Not Cached, Just Pulled!</i></h3>
+<% end %>
+
+<p>Zip Code: <%= @weather_data[:location][:zip_code] %></p>
+
+<h3>Current Conditions</h3>
+<p><%= @weather_data[:current_temperature] %>°<%= @weather_data[:temperature_unit] %></p>
+<p><%= @weather_data[:current_conditions] %></p>
+<p>Wind: <%= @weather_data[:wind_speed] %> <%= @weather_data[:wind_direction] %></p>
+
+<h3>Today's Forecast</h3>
+<% if @weather_data[:today_high] %>
+<p>High: <%= @weather_data[:today_high] %>°<%= @weather_data[:temperature_unit] %></p>
+<% end %>
+<% if @weather_data[:today_low] %>
+<p>Low: <%= @weather_data[:today_low] %>°<%= @weather_data[:temperature_unit] %></p>
+<% end %>
+<p><%= @weather_data[:detailed_forecast] %></p>
+
+<h3>Extended Forecast</h3>
+<% @weather_data[:extended_forecast].each do |period| %>
+<h4><%= period["name"] %></h4>
+<p>Temperature: <%= period["temperature"] %>°<%= period["temperatureUnit"] %></p>
+<p><%= period["shortForecast"] %></p>
+<% end %>
+
+<%= link_to "Check Another Location", root_path, class: "btn btn-primary" %>
+
+<% end %>

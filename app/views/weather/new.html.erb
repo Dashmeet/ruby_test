@@ -1,0 +1,14 @@
+<h1>Weather</h1>
+<p>Enter an address to get the current weather forecast</p>
+
+<%= form_with url: weather_path, method: :post, local: true, data: { turbo: false } do |form| %>
+<div class="form-group">
+    <%= form.label :address, "Address:" %>
+    <%= form.text_field :address, 
+      placeholder: "For Example: One Infinite Loop, Cupertino, CA 95014", 
+      class: "form-control",
+      required: true %>
+</div>
+<br>
+<%= form.submit "Get Weather", class: "btn btn-primary" %>
+<% end %>
